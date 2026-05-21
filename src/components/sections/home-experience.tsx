@@ -225,8 +225,9 @@ export function HomeExperience() {
   useEffect(() => {
     if (!isDesktop || reducedMotion || !lenis || !sectionRef.current) return
 
-    // Centri visibili: hero, manifesto, Strategia, Sviluppo×3 tab, Intelligenza, Brand, Persone, outro
-    const SNAP_POINTS = [0, 0.17, 0.30, 0.405, 0.455, 0.492, 0.59, 0.73, 0.87, 0.97]
+    // Centri visibili: hero, manifesto, Strategia, Sviluppo×3 tab, Intelligenza, Brand, Marketing.
+    // Niente snap "outro": dopo Marketing lo scroll esce direttamente dal pin.
+    const SNAP_POINTS = [0, 0.17, 0.30, 0.405, 0.455, 0.492, 0.59, 0.73, 0.87]
     const EPSILON = 0.002
     let isAnimating = false
     let observer: Observer | undefined
