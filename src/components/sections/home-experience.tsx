@@ -66,7 +66,7 @@ export function HomeExperience() {
   const sviluppoMotionProgress = useMotionValue(0)
   const lenis = useLenis()
   // Perf: scene attiva solo quando la sezione e\u0300 (parzialmente) in viewport.
-  // Quando l'utente ha superato 1000vh del pin e sta su altre sezioni, il
+  // Quando l'utente ha superato 700vh del pin e sta su altre sezioni, il
   // Canvas smette di renderizzare (frameloop: "never") \u2192 zero costo GPU/CPU.
   const [sceneActive, setSceneActive] = useState(true)
 
@@ -330,7 +330,7 @@ export function HomeExperience() {
       ref={sectionRef}
       id="home-experience"
       className="relative"
-      style={{ height: "1000vh" }}
+      style={{ height: "700vh" }}
       aria-label="Il viaggio tra le aree GIRO"
     >
       <div
