@@ -36,7 +36,7 @@ export const featuredClients: Client[] = [
     logo: "/logos/sicilia-classica.png",
     alt: "Sicilia Classica — tour operator Sicilia",
     width: 180,
-    // TODO: URL ufficiale da confermare (non trovato in ricerca web)
+    url: "https://siciliaclassica.it",
   },
   {
     slug: "south-unconventional",
@@ -44,7 +44,7 @@ export const featuredClients: Client[] = [
     logo: "/logos/south-unconventional.png",
     alt: "South Unconventional",
     width: 180,
-    // TODO: URL ufficiale da confermare (potrebbe essere https://www.suqmagazine.com)
+    url: "https://www.southunconventional.com",
   },
   {
     slug: "sicilery",

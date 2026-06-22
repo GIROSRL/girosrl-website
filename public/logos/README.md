@@ -10,7 +10,7 @@ dichiarati in `src/content/clients.ts`.
 | -------------------------- | -------------------- | ------------------------------------------------- |
 | `virauto.png`              | Virauto Ford Catania | Concessionaria — 8+ anni di partnership           |
 | `sicilia-classica.png`     | Sicilia Classica     | Tour operator                                     |
-| `south-unconventional.png` | South Unconventional | Verificare se è "Suq. Unconventional Sicily"      |
+| `south-unconventional.png` | South Unconventional | southunconventional.com                           |
 | `sicilery.png`             | Sicilery             | Street food siciliano (Maastricht, NL)            |
 | `helme.png`                | Helmè                | Boutique luxury Catania                           |
 
