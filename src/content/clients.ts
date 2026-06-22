@@ -5,6 +5,7 @@
  * `logo`: path relativo a /public/logos/ (.svg preferito, .png accettato)
  * `alt`: descrizione accessibile
  * `width`: larghezza nativa in px (determina ratio nella grid)
+ * `url`: se presente, il logo diventa cliccabile (apre in nuova scheda con rel sicuro)
  */
 
 export type Client = {
@@ -15,6 +16,8 @@ export type Client = {
   width?: number
   /** Testo breve sotto il logo (opzionale) */
   tagline?: string
+  /** URL ufficiale del cliente (opzionale) */
+  url?: string
 }
 
 export const featuredClients: Client[] = [
@@ -25,6 +28,7 @@ export const featuredClients: Client[] = [
     alt: "Virauto Ford Catania — concessionaria ufficiale",
     width: 180,
     tagline: "8+ anni di partnership",
+    url: "https://www.fordvirauto.it",
   },
   {
     slug: "sicilia-classica",
@@ -32,6 +36,7 @@ export const featuredClients: Client[] = [
     logo: "/logos/sicilia-classica.png",
     alt: "Sicilia Classica — tour operator Sicilia",
     width: 180,
+    // TODO: URL ufficiale da confermare (non trovato in ricerca web)
   },
   {
     slug: "south-unconventional",
@@ -39,19 +44,22 @@ export const featuredClients: Client[] = [
     logo: "/logos/south-unconventional.png",
     alt: "South Unconventional",
     width: 180,
+    // TODO: URL ufficiale da confermare (potrebbe essere https://www.suqmagazine.com)
   },
   {
     slug: "sicilery",
     name: "Sicilery",
     logo: "/logos/sicilery.png",
-    alt: "Sicilery — prodotti tipici siciliani",
+    alt: "Sicilery — street food siciliano (NL)",
     width: 180,
+    url: "https://www.sicilery.com",
   },
   {
     slug: "helme",
     name: "Helmè",
     logo: "/logos/helme.png",
-    alt: "Helmè",
+    alt: "Helmè — boutique luxury Catania",
     width: 180,
+    url: "https://www.helmestore.com",
   },
 ]
