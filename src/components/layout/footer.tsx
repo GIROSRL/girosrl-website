@@ -1,4 +1,7 @@
+"use client"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Container } from "@/components/common/container"
 import { Sparkles } from "@/components/ui/sparkles"
 import { LogoAnimated } from "./logo-animated"
@@ -23,10 +26,14 @@ const companyLinks = [
 ]
 
 export function Footer() {
+  const pathname = usePathname()
   const year = new Date().getFullYear()
 
+  // Home ha il suo footer integrato (scena opzione-5): niente footer globale sotto.
+  if (pathname === "/") return null
+
   return (
-    <footer className="relative mt-auto border-t border-[var(--color-navy-light)] bg-[var(--color-navy-mid)] overflow-hidden">
+    <footer className="relative mt-auto overflow-hidden border-t border-[var(--color-navy-light)] bg-[var(--color-navy-mid)]">
       {/* Starfield particle layer (decorative, non-interactive) */}
       <div
         aria-hidden
@@ -39,7 +46,7 @@ export function Footer() {
         }}
       >
         <Sparkles
-          className="absolute inset-0 w-full h-full"
+          className="absolute inset-0 h-full w-full"
           density={900}
           size={1.4}
           minSize={0.3}
@@ -55,25 +62,25 @@ export function Footer() {
       {/* Decorative orbit */}
       <div
         aria-hidden
-        className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full pointer-events-none"
+        className="pointer-events-none absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full"
         style={{
           border: "50px solid rgba(58, 143, 232, 0.04)",
         }}
       />
       <div
         aria-hidden
-        className="absolute -bottom-20 -left-20 w-[320px] h-[320px] rounded-full pointer-events-none"
+        className="pointer-events-none absolute -bottom-20 -left-20 h-[320px] w-[320px] rounded-full"
         style={{
           border: "1px solid rgba(91, 179, 240, 0.08)",
         }}
       />
 
       <Container>
-        <div className="relative py-20 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8">
+        <div className="relative grid grid-cols-1 gap-10 py-20 md:grid-cols-12 md:gap-8 md:py-24">
           {/* Brand */}
           <div className="md:col-span-4">
             <LogoAnimated size="md" />
-            <p className="mt-6 text-sm leading-relaxed text-[var(--color-gray-mid)] max-w-sm">
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-[var(--color-gray-mid)]">
               Al centro del tuo progetto, in ogni fase.
               <br />
               Un solo partner per la tua trasformazione digitale.
@@ -82,7 +89,7 @@ export function Footer() {
               <p>
                 <a
                   href="mailto:info@girosrl.com"
-                  className="hover:text-[var(--color-blue-light)] transition-colors"
+                  className="transition-colors hover:text-[var(--color-blue-light)]"
                 >
                   info@girosrl.com
                 </a>
@@ -90,7 +97,7 @@ export function Footer() {
               <p>
                 <a
                   href="tel:+393932743260"
-                  className="hover:text-[var(--color-blue-light)] transition-colors"
+                  className="transition-colors hover:text-[var(--color-blue-light)]"
                 >
                   +39 393 274 3260
                 </a>
@@ -112,7 +119,7 @@ export function Footer() {
 
           {/* Newsletter placeholder */}
           <div className="md:col-span-2">
-            <h4 className="text-xs font-semibold tracking-widest uppercase text-[var(--color-blue)] mb-4">
+            <h4 className="mb-4 text-xs font-semibold tracking-widest text-[var(--color-blue)] uppercase">
               Newsletter
             </h4>
             <p className="text-xs leading-relaxed text-[var(--color-gray-mid)]">
@@ -122,23 +129,24 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="relative py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 border-t border-[var(--color-navy-light)]">
+        <div className="relative flex flex-col items-start justify-between gap-3 border-t border-[var(--color-navy-light)] py-6 md:flex-row md:items-center">
           <p className="text-xs text-[var(--color-gray-mid)]">
             © {year} GI.R.O. SRL — Tutti i diritti riservati
           </p>
           <p className="text-xs text-[var(--color-gray-mid)]">
-            P.IVA <span className="font-mono text-[var(--color-blue-pale)]">04331240871</span> · Catania
+            P.IVA <span className="font-mono text-[var(--color-blue-pale)]">04331240871</span> ·
+            Catania
           </p>
           <div className="flex items-center gap-4">
             <Link
               href="/privacy"
-              className="text-xs text-[var(--color-gray-mid)] hover:text-[var(--color-blue-light)] transition-colors"
+              className="text-xs text-[var(--color-gray-mid)] transition-colors hover:text-[var(--color-blue-light)]"
             >
               Privacy
             </Link>
             <Link
               href="/cookie"
-              className="text-xs text-[var(--color-gray-mid)] hover:text-[var(--color-blue-light)] transition-colors"
+              className="text-xs text-[var(--color-gray-mid)] transition-colors hover:text-[var(--color-blue-light)]"
             >
               Cookie
             </Link>
@@ -149,16 +157,10 @@ export function Footer() {
   )
 }
 
-function FooterCol({
-  title,
-  links,
-}: {
-  title: string
-  links: { label: string; href: string }[]
-}) {
+function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div>
-      <h4 className="text-xs font-semibold tracking-widest uppercase text-[var(--color-blue)] mb-4">
+      <h4 className="mb-4 text-xs font-semibold tracking-widest text-[var(--color-blue)] uppercase">
         {title}
       </h4>
       <ul className="space-y-2.5">
@@ -166,7 +168,7 @@ function FooterCol({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-sm text-[var(--color-gray-mid)] hover:text-[var(--color-blue-light)] transition-colors"
+              className="text-sm text-[var(--color-gray-mid)] transition-colors hover:text-[var(--color-blue-light)]"
             >
               {link.label}
             </Link>
