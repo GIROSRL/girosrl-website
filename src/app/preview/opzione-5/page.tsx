@@ -90,10 +90,10 @@ const PATHS = [
 ]
 
 const CLIENTS: { name: string; logo: string | null; h: number }[] = [
-  { name: "VIRAUTO FORD", logo: "/logos/virauto.png", h: 60 },
-  { name: "SICILIA CLASSICA", logo: "/logos/sicilia-classica.svg", h: 68 },
+  { name: "VIRAUTO FORD", logo: "/logos/virauto.png", h: 96 },
+  { name: "SICILIA CLASSICA", logo: "/logos/sicilia-classica.svg", h: 72 },
   { name: "SOUTH UNCONVENTIONAL", logo: null, h: 0 },
-  { name: "SICILERY", logo: "/logos/sicilery.png", h: 64 },
+  { name: "SICILERY", logo: "/logos/sicilery.png", h: 68 },
   { name: "HELMÈ", logo: null, h: 0 },
 ]
 
@@ -108,46 +108,15 @@ const PAGE_CSS = `
   @keyframes o5In { from { opacity: 0; transform: translateY(18px); filter: blur(6px) } to { opacity: 1; transform: none; filter: none } }
   .o5-in { animation: o5In .8s cubic-bezier(.2,.7,.2,1) both }
   .o5-in-2 { animation: o5In .8s .12s cubic-bezier(.2,.7,.2,1) both }
-  .o5-stars { position: relative; background-color: #080d1a;
-    background-image:
-      radial-gradient(1px 1px at 23px 41px, rgba(184,207,232,.7), transparent),
-      radial-gradient(1px 1px at 141px 187px, rgba(184,207,232,.45), transparent),
-      radial-gradient(1px 1px at 297px 63px, rgba(184,207,232,.6), transparent),
-      radial-gradient(1px 1px at 211px 322px, rgba(126,192,240,.55), transparent),
-      radial-gradient(1px 1px at 352px 254px, rgba(184,207,232,.35), transparent),
-      radial-gradient(1px 1px at 78px 289px, rgba(184,207,232,.5), transparent),
-      radial-gradient(1px 1px at 189px 112px, rgba(184,207,232,.3), transparent);
-    background-size: 380px 380px;
-  }
-  .o5-stars::before, .o5-stars::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1 }
-  .o5-stars::before {
-    background-image:
-      radial-gradient(1px 1px at 61px 97px, #e6f1fb, transparent),
-      radial-gradient(1px 1px at 402px 233px, #b8cfe8, transparent),
-      radial-gradient(1px 1px at 266px 461px, #7ec0f0, transparent),
-      radial-gradient(1px 1px at 489px 38px, #b8cfe8, transparent),
-      radial-gradient(1px 1px at 133px 377px, #e6f1fb, transparent);
-    background-size: 520px 520px;
-    animation: o5Tw 5s ease-in-out infinite alternate;
-  }
-  .o5-stars::after {
-    background-image:
-      radial-gradient(1.6px 1.6px at 170px 210px, #e6f1fb, transparent),
-      radial-gradient(1.4px 1.4px at 610px 520px, #7ec0f0, transparent),
-      radial-gradient(1.6px 1.6px at 420px 90px, #b8cfe8, transparent),
-      radial-gradient(1.2px 1.2px at 35px 640px, #e6f1fb, transparent);
-    background-size: 760px 760px;
-    animation: o5Tw 8s 2s ease-in-out infinite alternate-reverse;
-  }
-  @keyframes o5Tw { from { opacity: .12 } to { opacity: .5 } }
-  .o5-stars-global { position: fixed !important; inset: 0; z-index: 0; pointer-events: none; }
-  .o5-client { display: flex; align-items: center; justify-content: center; min-width: 120px; height: 72px; cursor: default; }
-  .o5-client-logo { width: auto; max-width: 180px; filter: brightness(0) invert(1); opacity: .55; transition: filter .4s ease, opacity .4s ease; }
+  /* .o5-stars, .o5-stars-global e @keyframes o5Tw vivono in app/globals.css
+     per essere disponibili su tutte le pagine del sito (coerenza visiva). */
+  .o5-client { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; height: 100px; cursor: default; }
+  .o5-client-logo { width: auto; max-width: 100%; filter: brightness(0) invert(1); opacity: .65; transition: filter .4s ease, opacity .4s ease; }
   .o5-client:hover .o5-client-logo { filter: none; opacity: 1; }
   .o5-client-wordmark { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 20px; letter-spacing: 3px; color: #e6f1fb; opacity: .55; transition: opacity .4s ease, color .4s ease; white-space: nowrap; }
   .o5-client:hover .o5-client-wordmark { opacity: 1; color: #ffffff; }
   @media (prefers-reduced-motion: reduce) {
-    .o5-in, .o5-in-2, .o5-stars::before, .o5-stars::after { animation: none }
+    .o5-in, .o5-in-2 { animation: none }
   }
   @media (max-width: 760px) {
     .o5-nav-main { display: none }
@@ -178,7 +147,8 @@ export default function Opzione5Page() {
       }}
     >
       <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
-      <div className="o5-stars o5-stars-global" aria-hidden="true" />
+      {/* Starfield globale: ora montato nel root layout, così appare
+          anche sulle altre pagine del sito (coerenza visiva). */}
 
       {/* ======== VIAGGIO PINNATO ======== */}
       <section
@@ -297,16 +267,16 @@ export default function Opzione5Page() {
               >
                 Home
               </a>
-              <a href="#chi-siamo" style={{ padding: "8px 16px", borderRadius: 999 }}>
+              <a href="/chi-siamo" style={{ padding: "8px 16px", borderRadius: 999 }}>
                 Chi siamo
               </a>
-              <a href="#percorsi" style={{ padding: "8px 16px", borderRadius: 999 }}>
+              <a href="/percorsi" style={{ padding: "8px 16px", borderRadius: 999 }}>
                 Percorsi
               </a>
-              <a href="#g-step-1" style={{ padding: "8px 16px", borderRadius: 999 }}>
+              <a href="/servizi" style={{ padding: "8px 16px", borderRadius: 999 }}>
                 Servizi
               </a>
-              <a href="#contatti" style={{ padding: "8px 16px", borderRadius: 999 }}>
+              <a href="/contatti" style={{ padding: "8px 16px", borderRadius: 999 }}>
                 Contatti
               </a>
             </nav>
@@ -342,7 +312,7 @@ export default function Opzione5Page() {
                 IT
               </a>
               <a
-                href="#contatti"
+                href="/contatti"
                 className="o5-btn-ghost"
                 style={{
                   padding: "10px 18px",
@@ -440,7 +410,7 @@ export default function Opzione5Page() {
                 }}
               >
                 <a
-                  href="#g-step-1"
+                  href="/servizi"
                   className="o5-btn-ghost"
                   style={{
                     display: "flex",
@@ -457,7 +427,7 @@ export default function Opzione5Page() {
                   Scopri i servizi
                 </a>
                 <a
-                  href="#contatti"
+                  href="/contatti"
                   className="o5-btn-primary"
                   style={{
                     display: "flex",
@@ -726,7 +696,7 @@ export default function Opzione5Page() {
               {PATHS.map((p) => (
                 <a
                   key={p.n}
-                  href="#contatti"
+                  href="/contatti"
                   className="o5-card"
                   style={{
                     display: "flex",
@@ -804,11 +774,11 @@ export default function Opzione5Page() {
             <div
               style={{
                 display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "center",
+                flexWrap: "nowrap",
+                justifyContent: "space-between",
                 alignItems: "center",
-                columnGap: 64,
-                rowGap: 24,
+                gap: 24,
+                width: "100%",
               }}
             >
               {CLIENTS.map((c) => (
@@ -1027,16 +997,16 @@ export default function Opzione5Page() {
                 <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: 3, color: "#8a9ab5" }}>
                   NAVIGA
                 </span>
-                <a href="#chi-siamo" style={{ color: "#b8cfe8" }}>
+                <a href="/chi-siamo" style={{ color: "#b8cfe8" }}>
                   Chi siamo
                 </a>
-                <a href="#percorsi" style={{ color: "#b8cfe8" }}>
+                <a href="/percorsi" style={{ color: "#b8cfe8" }}>
                   Percorsi
                 </a>
-                <a href="#g-step-1" style={{ color: "#b8cfe8" }}>
+                <a href="/servizi" style={{ color: "#b8cfe8" }}>
                   Servizi
                 </a>
-                <a href="#contatti" style={{ color: "#b8cfe8" }}>
+                <a href="/contatti" style={{ color: "#b8cfe8" }}>
                   Contatti
                 </a>
               </div>
@@ -1075,10 +1045,10 @@ export default function Opzione5Page() {
             >
               <span>© 2026 GI.R.O. SRL · P.IVA 04331240871</span>
               <span style={{ display: "flex", gap: 20 }}>
-                <a href="#top" style={{ color: "#8a9ab5" }}>
+                <a href="/privacy" style={{ color: "#8a9ab5" }}>
                   Privacy
                 </a>
-                <a href="#top" style={{ color: "#8a9ab5" }}>
+                <a href="/cookie" style={{ color: "#8a9ab5" }}>
                   Cookie
                 </a>
               </span>

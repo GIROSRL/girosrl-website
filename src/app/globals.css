@@ -283,3 +283,52 @@ h3, h4, h5, h6 {
   pointer-events: none;
   border: none;
 }
+
+/* ─── Starfield globale ─────────────────────────────────────────────────
+   Layer fisso dietro al contenuto: coerente tra home e tutte le altre
+   pagine. Opacità attenuate: decorativo, non invasivo. */
+.o5-stars {
+  position: relative;
+  background-color: #080d1a;
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, rgba(184,207,232,.42), transparent),
+    radial-gradient(1px 1px at 141px 187px, rgba(184,207,232,.26), transparent),
+    radial-gradient(1px 1px at 297px 63px, rgba(184,207,232,.36), transparent),
+    radial-gradient(1px 1px at 211px 322px, rgba(126,192,240,.32), transparent),
+    radial-gradient(1px 1px at 352px 254px, rgba(184,207,232,.2), transparent),
+    radial-gradient(1px 1px at 78px 289px, rgba(184,207,232,.3), transparent),
+    radial-gradient(1px 1px at 189px 112px, rgba(184,207,232,.18), transparent);
+  background-size: 520px 520px;
+}
+.o5-stars::before, .o5-stars::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+}
+.o5-stars::before {
+  background-image:
+    radial-gradient(1px 1px at 61px 97px, #e6f1fb, transparent),
+    radial-gradient(1px 1px at 402px 233px, #b8cfe8, transparent),
+    radial-gradient(1px 1px at 266px 461px, #7ec0f0, transparent),
+    radial-gradient(1px 1px at 489px 38px, #b8cfe8, transparent),
+    radial-gradient(1px 1px at 133px 377px, #e6f1fb, transparent);
+  background-size: 640px 640px;
+  animation: o5Tw 5s ease-in-out infinite alternate;
+}
+.o5-stars::after {
+  background-image:
+    radial-gradient(1.6px 1.6px at 170px 210px, #e6f1fb, transparent),
+    radial-gradient(1.4px 1.4px at 610px 520px, #7ec0f0, transparent),
+    radial-gradient(1.6px 1.6px at 420px 90px, #b8cfe8, transparent),
+    radial-gradient(1.2px 1.2px at 35px 640px, #e6f1fb, transparent);
+  background-size: 900px 900px;
+  animation: o5Tw 8s 2s ease-in-out infinite alternate-reverse;
+}
+@keyframes o5Tw { from { opacity: .12 } to { opacity: .5 } }
+.o5-stars-global {
+  position: fixed !important;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .o5-stars::before, .o5-stars::after { animation: none }
+}

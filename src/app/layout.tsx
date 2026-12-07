@@ -109,6 +109,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="min-h-full flex flex-col">
+        {/* Starfield globale: layer fisso dietro al contenuto, coerente
+            tra home e tutte le altre pagine. Si rivela dove gli sfondi
+            hanno trasparenza. */}
+        <div className="o5-stars o5-stars-global" aria-hidden="true" />
         <JsonLdOrganization />
         <JsonLdWebSite />
         <ScrollRestorationReset />
