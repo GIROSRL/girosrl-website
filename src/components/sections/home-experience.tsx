@@ -66,7 +66,7 @@ export function HomeExperience() {
   const sviluppoMotionProgress = useMotionValue(0)
   const lenis = useLenis()
   // Perf: scene attiva solo quando la sezione e\u0300 (parzialmente) in viewport.
-  // Quando l'utente ha superato 1000vh del pin e sta su altre sezioni, il
+  // Quando l'utente ha superato 700vh del pin e sta su altre sezioni, il
   // Canvas smette di renderizzare (frameloop: "never") \u2192 zero costo GPU/CPU.
   const [sceneActive, setSceneActive] = useState(true)
 
@@ -225,8 +225,9 @@ export function HomeExperience() {
   useEffect(() => {
     if (!isDesktop || reducedMotion || !lenis || !sectionRef.current) return
 
-    // Centri visibili: hero, manifesto, Strategia, Sviluppo×3 tab, Intelligenza, Brand, Persone, outro
-    const SNAP_POINTS = [0, 0.17, 0.30, 0.405, 0.455, 0.492, 0.59, 0.73, 0.87, 0.97]
+    // Centri visibili: hero, manifesto, Strategia, Sviluppo×3 tab, Intelligenza, Brand, Marketing.
+    // Niente snap "outro": dopo Marketing lo scroll esce direttamente dal pin.
+    const SNAP_POINTS = [0, 0.17, 0.30, 0.405, 0.455, 0.492, 0.59, 0.73, 0.87]
     const EPSILON = 0.002
     let isAnimating = false
     let observer: Observer | undefined
@@ -330,7 +331,7 @@ export function HomeExperience() {
       ref={sectionRef}
       id="home-experience"
       className="relative"
-      style={{ height: "1000vh" }}
+      style={{ height: "700vh" }}
       aria-label="Il viaggio tra le aree GIRO"
     >
       <div
